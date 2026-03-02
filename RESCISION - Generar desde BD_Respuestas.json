@@ -1,0 +1,975 @@
+{
+  "name": "RESCISION - Generar desde BD_Respuestas",
+  "nodes": [
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "copy",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ (\"1cZWiT9PUgryGce6Pr2hjUHVjlTdhRISViXJJUtvXxIs\".match(/[-\\w]{25,}/) || [])[0] }}",
+          "mode": "id"
+        },
+        "name": "={{$json.rescision_filename}}",
+        "sameFolder": false,
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "=1XK21gGsDq92IbPhrALmv9UDAcEVSP9ye",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "id": "e8dd8579-38e4-44e2-acad-87472d46100b",
+      "name": "Copy file (Plantilla rescisión)",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1392,
+        704
+      ],
+      "credentials": {
+        "googleApi": {
+          "id": "j9ynLuc0F1sCaI05",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "update",
+        "documentURL": "={{$node[\"Copy file (Plantilla rescisión)\"].json[\"id\"]}}",
+        "actionsUi": {
+          "actionFields": [
+            {
+              "action": "replaceAll",
+              "text": "{{fecha_rescision_contrato}}",
+              "replaceText": "={{$json.fecha_rescision_contrato || \"\"}}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{{fecha_inicio_contrato}}",
+              "replaceText": "={{$json[\"Fecha de Inicio del Contrato \"] || \"\"}}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{{direccion_vivienda}}",
+              "replaceText": "={{$json.direccion_vivienda || \"\"}}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{{arrendador_tipo_texto}}",
+              "replaceText": "={{$json.arrendador_tipo_texto || \"\"}}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{{arrendador_nombre}}",
+              "replaceText": "={{$json.arrendador_nombre || \"\"}}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{{arrendador_domicilio}}",
+              "replaceText": "={{$json.arrendador_domicilio || \"\"}}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{{arrendador_id_texto}}",
+              "replaceText": "={{$json.arrendador_id_texto || \"\"}}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{{arrendador_id}}",
+              "replaceText": "={{$json.arrendador_id || \"\"}}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{{arrendador_firma_label_1}}",
+              "replaceText": "={{$json.arrendador_firma_label_1 || \"\"}}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{{arrendador_firma_label_2}}",
+              "replaceText": "={{$json.arrendador_firma_label_2 || \"\"}}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{{BLOQUE_REPRESENTADA}}",
+              "replaceText": "={{$json.BLOQUE_REPRESENTADA || \"\"}}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{{BLOQUE_REPRESENTANTE_ARRENDADOR}}",
+              "replaceText": "={{$json.BLOQUE_REPRESENTANTE_ARRENDADOR || \"\"}}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{{BLOQUE_ARRENDATARIA_REUNIDOS_RESCISION}}",
+              "replaceText": "={{$json.BLOQUE_ARRENDATARIA_REUNIDOS_RESCISION || \"\"}}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{{BLOQUE_INTERVIENEN_RESCISION}}",
+              "replaceText": "={{$json.BLOQUE_INTERVIENEN_RESCISION || \"\"}}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{{BLOQUE_FIRMAS_INQUILINOS}}",
+              "replaceText": "={{$json.BLOQUE_FIRMAS_INQUILINOS || \"\"}}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{{importe_fianza}}",
+              "replaceText": "={{$json.importe_fianza || \"\"}}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{{consumo_luz}}",
+              "replaceText": "={{$json.consumo_luz || \"\"}}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{{consumo_agua}}",
+              "replaceText": "={{$json.consumo_agua || \"\"}}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{{total_liquidacion}}",
+              "replaceText": "={{$json.total_liquidacion || \"\"}}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{{total_liquidacion_literal}}",
+              "replaceText": "={{$json.total_liquidacion_literal || \"\"}}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{{BLOQUE_DEVOLUCION_FIANZA}}",
+              "replaceText": "={{$json.BLOQUE_DEVOLUCION_FIANZA || \"\"}}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{{consumo_gas}}",
+              "replaceText": "={{$json.consumo_gas || \"\"}}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{{concepto_descuento_adicional}}",
+              "replaceText": "={{$json.concepto_descuento_adicional || \"\"}}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{{importe_descuento_adicional}}",
+              "replaceText": "={{$json.importe_descuento_adicional || \"\"}}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{{FIRMA_ARRENDADOR_LINEA1}}",
+              "replaceText": "={{$json.FIRMA_ARRENDADOR_LINEA1 || \"\"}}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{{FIRMA_ARRENDADOR_LINEA2}}",
+              "replaceText": "={{$json.FIRMA_ARRENDADOR_LINEA2 || \"\"}}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{{FIRMA_ARRENDADOR_LINEA3}}",
+              "replaceText": "={{$json.FIRMA_ARRENDADOR_LINEA3 || \"\"}}"
+            }
+          ]
+        }
+      },
+      "id": "9c16cfba-4b60-434d-ab2a-e3605ac76d26",
+      "name": "Google Docs - Find & Replace",
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        1936,
+        704
+      ],
+      "credentials": {
+        "googleApi": {
+          "id": "j9ynLuc0F1sCaI05",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "rescision-contrato",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        272,
+        208
+      ],
+      "id": "34e3d497-b494-43c8-b2cb-df7b05084976",
+      "name": "Webhook",
+      "webhookId": "fdd73d5e-9e53-46ea-92e7-947923883adc"
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "codigo_vivienda_raw",
+              "value": "={{ $json.body?.namedValues?.[\"Código de la vivienda\"]?.[0] || \"\" }}"
+            },
+            {
+              "name": "id_vivienda",
+              "value": "={{ ($json.codigo_vivienda_raw || \"\").trim().toUpperCase().replace(\"/\", \"_\") }}"
+            },
+            {
+              "name": "fecha_rescision_contrato",
+              "value": "={{ $json.body?.namedValues?.[\"Fecha efectiva de rescisión del contrato\"]?.[0] || \"\" }}"
+            },
+            {
+              "name": "consumo_agua",
+              "value": "={{ $json.body?.namedValues?.[\"Importe pendiente de AGUA (€)\"]?.[0] || \"\" }}"
+            },
+            {
+              "name": "consumo_luz",
+              "value": "={{ $json.body?.namedValues?.[\"Importe pendiente de LUZ (€)\"]?.[0] || \"\" }}"
+            }
+          ],
+          "number": [
+            {
+              "name": "consumo_gas",
+              "value": "={{ $json.body?.namedValues?.[\"Importe pendiente de GAS (€)\"]?.[0] || \"\" }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5d40b595-7e81-4285-83d8-59ff5c3f25cb",
+      "name": "LIMPIAR_DATOS_RESCISION",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [
+        464,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "=https://docs.google.com/spreadsheets/d/18yHnf7TOzRA46ajFIv5FTzvwMuI77wWiwx0wRXyjpoI/edit?gid=487001655#gid=487001655",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1566446668,
+          "mode": "list",
+          "cachedResultName": "VIVIENDAS_ACTIVAS",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18yHnf7TOzRA46ajFIv5FTzvwMuI77wWiwx0wRXyjpoI/edit#gid=1566446668"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "id_vivienda",
+              "lookupValue": "={{ $json.id_vivienda }}"
+            },
+            {
+              "lookupColumn": "contrato_activo",
+              "lookupValue": "SI"
+            }
+          ]
+        },
+        "combineFilters": "AND",
+        "options": {}
+      },
+      "id": "36ce70b2-64d4-4bc0-8dae-d789e949695e",
+      "name": "BUSCAR_CONTRATO_ACTIVO_RESCISION",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        1104,
+        112
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "S04TGa6UhrI0YGaS",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "61cc1e5a-5432-4a9a-a1f1-3e17b4e92e7b",
+              "leftValue": "={{ $json.contrato_activo === \"SI\" }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1552,
+        208
+      ],
+      "id": "8184415d-4946-4d93-8503-94f615f9516f",
+      "name": "EXISTE_CONTRATO_ACTIVO?"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ec6e90b3-8ceb-4d1d-a8a1-ed5f5f57db51",
+              "name": "ok",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "7f2e42d2-a9e9-430a-9bdf-ae6661da730b",
+              "name": "blocked",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "58d4b2f4-2b99-4db1-9d6c-df28bbd4e2d5",
+              "name": "message",
+              "value": "No existe contrato activo para esta vivienda. No se puede rescindir",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1776,
+        176
+      ],
+      "id": "0ed066c4-3377-4d47-832b-c70b1be3da42",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "=={{ { ok: $input.first().json.ok, blocked: $input.first().json.blocked, message: $input.first().json.message } }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1984,
+        192
+      ],
+      "id": "b0f33692-e450-4aa7-a49e-cdb3766a819c",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "18yHnf7TOzRA46ajFIv5FTzvwMuI77wWiwx0wRXyjpoI",
+          "mode": "list",
+          "cachedResultName": "BD_Respuestas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18yHnf7TOzRA46ajFIv5FTzvwMuI77wWiwx0wRXyjpoI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 487001655,
+          "mode": "list",
+          "cachedResultName": "Respuestas de formulario 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18yHnf7TOzRA46ajFIv5FTzvwMuI77wWiwx0wRXyjpoI/edit#gid=487001655"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": " Código de Vivienda  ",
+              "lookupValue": "={{ $json.codigo_vivienda }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        448
+      ],
+      "id": "5d190e83-5f46-4fc7-9230-938f61ff0ca3",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "S04TGa6UhrI0YGaS",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// =====================================================\n// CONSTRUIR_BLOQUES_RESCISION  (Code node en n8n)\n// - NO usa backticks (evita \"expected token\")\n// - Fusiona datos de: MAPEO_KEYS_RESCISION + contrato (última fila) + VIVIENDAS_ACTIVAS\n// - Si no hay direccion_vivienda, usa codigo_vivienda (ATL/28) en los textos\n// =====================================================\n\n// =====================\n// CONFIG: NOMBRES DE NODOS (CAMBIA SOLO ESTO SI HACE FALTA)\n// =====================\nconst NODES = {\n  limpiar: \"MAPEO_KEYS_RESCISION\",                  // tu code de mapeo del webhook\n  contrato: \"ULTIMA_FILA_CONTRATO\",                 // tu code que deja SOLO la última fila (row_number más alto)\n  viviendaActiva: \"BUSCAR_CONTRATO_ACTIVO_RESCISION\" // Google Sheets Get Row(s) sobre VIVIENDAS_ACTIVAS\n};\n\n// =====================\n// HELPERS\n// =====================\nfunction def(v) {\n  return (v === undefined || v === null) ? \"\" : String(v).trim();\n}\n\n// Convierte números tipo \"28,42\", \"1.200,50\", \" -60,36€ \" -> 28.42 / 1200.50 / -60.36\nfunction toNum(v) {\n  if (typeof v === \"number\") return Number.isFinite(v) ? v : 0;\n  var s = def(v);\n  if (!s) return 0;\n  s = s.replace(/€/g, \"\").trim();\n  s = s.replace(/\\./g, \"\").replace(\",\", \".\");\n  var n = Number(s);\n  return Number.isFinite(n) ? n : 0;\n}\n\nfunction money(n) {\n  var x = Number(n || 0);\n  var s = x.toFixed(2).replace(\".\", \",\");\n  return s + \"€\";\n}\n\nfunction literalSimpleEuros(n) {\n  var x = Number(n || 0);\n  var sign = x < 0 ? \"-\" : \"\";\n  var ax = Math.abs(x);\n  var euros = Math.floor(ax);\n  var cents = Math.round((ax % 1) * 100);\n  var cc = String(cents).padStart(2, \"0\");\n  return sign + euros + \" euros con \" + cc + \" céntimos\";\n}\n\n// Lee el primer item de un nodo por nombre. Si no existe, {}\nfunction nodeJson0(name) {\n  try {\n    var data = $items(name);\n    return (data && data[0] && data[0].json) ? data[0].json : {};\n  } catch (e) {\n    return {};\n  }\n}\n\n// Índice por claves \"trim\" (para columnas de Sheets con espacios raros)\nfunction makeTrimIndex(obj) {\n  var idx = {};\n  var o = obj || {};\n  var keys = Object.keys(o);\n  for (var i = 0; i < keys.length; i++) {\n    idx[String(keys[i]).trim()] = o[keys[i]];\n  }\n  return idx;\n}\n\n// pick: prueba una lista de claves y devuelve la primera no vacía (normal y trimmed)\nfunction pick(obj, idx, keys) {\n  for (var i = 0; i < keys.length; i++) {\n    var k = keys[i];\n\n    if (obj && obj[k] !== undefined && obj[k] !== null && def(obj[k]) !== \"\") return obj[k];\n\n    var kk = String(k).trim();\n    if (idx && idx[kk] !== undefined && idx[kk] !== null && def(idx[kk]) !== \"\") return idx[kk];\n  }\n  return \"\";\n}\n\n// =====================\n// FUENTES (fusión segura)\n// =====================\nvar base = Object.assign({}, $json);\nvar jLimpiar = nodeJson0(NODES.limpiar);\nvar jContrato = nodeJson0(NODES.contrato);\nvar jVivienda = nodeJson0(NODES.viviendaActiva);\n\n// Prioridad: limpiar > vivienda > contrato > base\nvar item = Object.assign({}, base, jContrato, jVivienda, jLimpiar);\nvar idxItem = makeTrimIndex(item);\n\n// =====================\n// NORMALIZA CÓDIGO / ID / DIRECCIÓN\n// =====================\nitem.codigo_vivienda = def(item.codigo_vivienda) || def(pick(item, idxItem, [\n  \"Código de la vivienda\",\n  \"Código de Vivienda\",\n  \"codigo_vivienda\",\n  \" Código de Vivienda  \",\n  \" Código de la vivienda  \"\n]));\n\n// Por si viene solo dentro de body.namedValues\nif (!item.codigo_vivienda && item.body && item.body.namedValues) {\n  var nv = item.body.namedValues;\n  if (nv[\"Código de la vivienda\"] && nv[\"Código de la vivienda\"][0]) {\n    item.codigo_vivienda = def(nv[\"Código de la vivienda\"][0]);\n  }\n}\n\nitem.id_vivienda = def(item.id_vivienda);\nif (!item.id_vivienda && item.codigo_vivienda) {\n  item.id_vivienda = item.codigo_vivienda.replace(/\\//g, \"_\").trim().toUpperCase();\n}\n\n// Dirección vivienda (si existe en VIVIENDAS_ACTIVAS o contrato)\nitem.direccion_vivienda = def(item.direccion_vivienda) || def(pick(item, idxItem, [\n  \"direccion_vivienda\",\n  \"direccion_inmueble\",\n  \"Dirección del Inmueble\",\n  \"Dirección Inmueble\",\n  \"direccion\",\n  \"Dirección\"\n]));\n\n// Referencia “humana” para textos: si no hay dirección, usa ATL/28\nvar vivienda_ref = def(item.direccion_vivienda || item.codigo_vivienda || item.id_vivienda);\n\n// =====================\n// EMPRESA / ARRENDADOR (robusto a nombres distintos)\n// =====================\nvar esEmpresaRaw = pick(item, idxItem, [\n  \"es_empresa\",\n  \"arrendador_es_empresa\",\n  \"ES_EMPRESA\",\n  \"empresa\",                 // por si tienes \"empresa: SI/NO\"\n  \"ARRIENDO_EMPRESA\"\n]);\nvar esEmpresa = (String(def(esEmpresaRaw)).toUpperCase() === \"SI\" || esEmpresaRaw === true);\n\n// arrendador (prueba muchos nombres típicos)\nitem.arrendador_tipo_texto = def(pick(item, idxItem, [\n  \"arrendador_tipo_texto\",\n  \"tipo_texto\",\n  \"tratamiento_arrendador\",\n  \"arrendador_tratamiento\"\n])) || \"D.\";\n\nitem.arrendador_nombre = def(pick(item, idxItem, [\n  \"arrendador_nombre\",\n  \"propietario_nombre\",\n  \"Propietario\",\n  \"PROPIETARIO\",\n  \"Nombre arrendador\",\n  \"NOMBRE_ARRENDADOR\",\n  \"representante_legal_nombre\",\n  \"Representante\"\n]));\n\nitem.arrendador_id_texto = def(pick(item, idxItem, [\n  \"arrendador_id_texto\",\n  \"NIF_TEXTO\",\n  \"id_texto\"\n])) || \"NIF nº\";\n\nitem.arrendador_id = def(pick(item, idxItem, [\n  \"arrendador_id\",\n  \"propietario_dni\",\n  \"NIF\",\n  \"NIF arrendador\",\n  \"DNI\",\n  \"CIF/NIF\",\n  \"representante_legal_dni\"\n]));\n\nitem.arrendador_domicilio = def(pick(item, idxItem, [\n  \"arrendador_domicilio\",\n  \"propietario_domicilio\",\n  \"Domicilio\",\n  \"DOMICILIO\",\n  \"domicilio_arrendador\",\n  \"Dirección arrendador\"\n]));\n// =====================\n// DATOS FIJOS ARRENDADOR (SIEMPRE IGUALES)\n// =====================\nitem.arrendador_domicilio = \"C/ Gambia, nº 18 - 38.320 La Cuesta\";\nitem.arrendador_telefono  = \"922 65 73 37\";\nitem.arrendador_email     = \"info@tuvivienda.com\";\n\n// empresa (dos empresas: lo que venga en la fila manda)\nvar empresaNombre = def(pick(item, idxItem, [\n  \"empresa_arrendadora_nombre\",\n  \"empresa_nombre\",\n  \"Empresa\",\n  \"EMPRESA\",\n  \"Razón Social (Nombre Empresa)\",\n  \"Razón Social (Nombre Empresa)  \"\n]));\n\nvar empresaCif = def(pick(item, idxItem, [\n  \"empresa_arrendadora_cif\",\n  \"empresa_cif\",\n  \"CIF\",\n  \"CIF Empresa\",\n  \"CIF Empresa \"\n]));\n\nif (esEmpresa) {\n  var emp = empresaNombre || \"TU VIVIENDA ARRENDAMIENTOS URBANOS, S.L.\";\n  var cif = empresaCif || \"B-38343931\";\n\n  item.BLOQUE_REPRESENTADA =\n    ', en nombre y representación de la entidad mercantil \"' +\n    emp +\n    '\", provista de C.I.F. ' +\n    cif +\n    '.';\n\n  item.BLOQUE_REPRESENTANTE_ARRENDADOR =\n    item.arrendador_nombre\n      ? (\"Representante: \" + item.arrendador_nombre)\n      : \"\";\n\n  // ===== FIRMA ARRENDADOR (EMPRESA) =====\n  item.FIRMA_ARRENDADOR_LINEA1 = \"Empresa: \" + emp;\n  item.FIRMA_ARRENDADOR_LINEA2 = \"CIF: \" + cif;\n  item.FIRMA_ARRENDADOR_LINEA3 =\n    item.arrendador_nombre\n      ? (\"Representante: \" + item.arrendador_nombre)\n      : \"\";\n\n} else {\n\n  item.BLOQUE_REPRESENTADA = \"\";\n  item.BLOQUE_REPRESENTANTE_ARRENDADOR = \"\";\n\n  // ===== FIRMA ARRENDADOR (PARTICULAR) =====\n  item.FIRMA_ARRENDADOR_LINEA1 =\n    \"Nombre: \" + def(item.arrendador_nombre);\n\n  item.FIRMA_ARRENDADOR_LINEA2 =\n    \"NIF: \" + def(item.arrendador_id);\n\n  item.FIRMA_ARRENDADOR_LINEA3 = \"\";\n}\nif (!def(item.arrendador_nombre)) item.arrendador_nombre = \"______\";\nif (!def(item.arrendador_id)) item.arrendador_id = \"______\";\nif (!def(item.arrendador_domicilio)) item.arrendador_domicilio = \"______\";\n// =====================\n// INQUILINOS (simple + 1..12)\n// =====================\nvar inquilinos = [];\n// Si el contrato es \"Empresa\", el firmante/arrendatario práctico es el Representante Legal\nvar quienAlquila = def(pick(item, idxItem, [\"¿Quién va a alquilar?\", \" ¿Quién va a alquilar?  \"])).toLowerCase();\nvar esArrendatariaEmpresa = quienAlquila.indexOf(\"empresa\") !== -1;\n\nif (esArrendatariaEmpresa) {\n  var repNombre = def(pick(item, idxItem, [\"Nombre del Representante Legal\", \"Nombre del Representante Legal \"]));\n  var repDni    = def(pick(item, idxItem, [\"DNI del Representante\", \"DNI del Representante \"]));\n  var repEmail  = def(pick(item, idxItem, [\"Email de Contacto\", \"Email de Contacto \"]));\n  var repTel    = def(pick(item, idxItem, [\"Teléfono de Contacto\", \"Teléfono de Contacto \"]));\n\n  // Lo metemos como \"inquilino\" a efectos de bloques y firma\n  if (repNombre && repDni) {\n    inquilinos.push({ nombre: repNombre, dni: repDni, email: repEmail, tel: repTel });\n  }\n}\n\nfunction pushIf(nombre, dni, email, tel) {\n  nombre = def(nombre); dni = def(dni); email = def(email); tel = def(tel);\n  if (nombre && dni) inquilinos.push({ nombre: nombre, dni: dni, email: email, tel: tel });\n}\n\n// Caso simple\npushIf(\n  pick(item, idxItem, [\"Nombre Completo del Inquilino\", \" Nombre Completo del Inquilino  \", \"nombre_inquilino\"]),\n  pick(item, idxItem, [\"DNI / NIE\", \"DNI / NIE \", \"nif_inquilino\"]),\n  pick(item, idxItem, [\"Email\", \"Email \", \"email_inquilino\"]),\n  pick(item, idxItem, [\"Teléfono\", \"Teléfono \", \"telefono_inquilino\"])\n);\n\n// Caso multi 1..12\nfor (var i = 1; i <= 12; i++) {\n  var kNombre = \"Nombre Completo Inquilino \" + i;\n  var kDni = \"DNI / NIE Inquilino \" + i;\n  var kEmail = \"Email Inquilino \" + i;\n  var kTel = \"Teléfono Inquilino \" + i;\n\n  pushIf(\n    pick(item, idxItem, [kNombre, kNombre + \" \", kNombre + \"  \", \"nombre_inquilino_\" + i]),\n    pick(item, idxItem, [kDni, kDni + \" \", kDni + \"  \", \"nif_inquilino_\" + i]),\n    pick(item, idxItem, [kEmail, kEmail + \" \", kEmail + \"  \", \"email_inquilino_\" + i]),\n    pick(item, idxItem, [kTel, kTel + \" \", kTel + \"  \", \"telefono_inquilino_\" + i])\n  );\n}\n\n// Deduplicar\nvar seen = new Set();\nvar inq = [];\nfor (var j = 0; j < inquilinos.length; j++) {\n  var p = inquilinos[j];\n  var key = p.nombre + \"||\" + p.dni;\n  if (!seen.has(key)) { seen.add(key); inq.push(p); }\n}\nitem.inquilinos = inq;\n\nvar listaNombres = inq.map(function (p) { return \"D./Dª \" + p.nombre; }).join(\", \");\nvar listaDNIs = inq.map(function (p) { return p.dni; }).join(\", \");\nvar emails = inq.map(function (p) { return p.email; }).filter(Boolean).join(\", \");\nvar tels = inq.map(function (p) { return p.tel; }).filter(Boolean).join(\", \");\n\n// =====================\n// ARRENDATARIA EMPRESA: texto correcto para REUNIDOS + DEVOLUCIÓN\n// (manteniendo la firma como representante)\n// =====================\nif (esArrendatariaEmpresa) {\n  var arrEmpNombre = def(pick(item, idxItem, [\"Razón Social (Nombre Empresa)\", \"Razón Social (Nombre Empresa)  \"]));\n  var arrEmpCif    = def(pick(item, idxItem, [\"CIF Empresa\", \"CIF Empresa \"]));\n  var arrEmpDom    = def(pick(item, idxItem, [\"Dirección Fiscal / Notificaciones\", \"Dirección Fiscal / Notificaciones \"]));\n\n  var repNombre2 = def(pick(item, idxItem, [\"Nombre del Representante Legal\", \"Nombre del Representante Legal \"]));\n  var repDni2    = def(pick(item, idxItem, [\"DNI del Representante\", \"DNI del Representante \"]));\n  var repEmail2  = def(pick(item, idxItem, [\"Email de Contacto\", \"Email de Contacto \"]));\n  var repTel2    = def(pick(item, idxItem, [\"Teléfono de Contacto\", \"Teléfono de Contacto \"]));\n\n  // REUNIDOS (parte arrendataria)\n  item.BLOQUE_ARRENDATARIA_REUNIDOS_RESCISION =\n    \"\\n\\nY, de otra parte, la entidad mercantil \\\"\" + (arrEmpNombre || \"__\") + \"\\\", provista de C.I.F. \" +\n    (arrEmpCif || \"__\") + (arrEmpDom ? (\", con domicilio en \" + arrEmpDom) : \"\") +\n    \", representada por D./Dª \" + (repNombre2 || \"__\") + \", con DNI/NIF \" + (repDni2 || \"__\") + \".\\n\" +\n    \"A efectos de comunicaciones, señalan como correo electrónico \" + (repEmail2 || \"—\") +\n    \" y número de teléfono \" + (repTel2 || \"—\") + \".\";\n\n  // DEVOLUCIÓN FIANZA (quién recibe/paga)\n  item.BLOQUE_DEVOLUCION_FIANZA =\n    \"La entidad mercantil \\\"\" + (arrEmpNombre || \"__\") + \"\\\", provista de C.I.F. \" + (arrEmpCif || \"__\") +\n    \", representada por D./Dª \" + (repNombre2 || \"__\") + \", con DNI/NIF \" + (repDni2 || \"__\") +\n    \", recibe de \" + arrendadorPago + \", \" + item.total_liquidacion_literal + \" (\" + item.total_liquidacion + \")\" +\n    \" en concepto de devolución de la fianza, por el contrato de arrendamiento de la vivienda sita en \" + vivienda_ref + \".\\n\\n\" +\n    arrendadorCobro + \" recibe de la entidad mercantil \\\"\" + (arrEmpNombre || \"__\") + \"\\\" las cantidades abajo reseñadas\" +\n    \" correspondientes a suministros/consumos de la vivienda sita en \" + vivienda_ref + \".\";\n}\n\n// =====================\n// BLOQUES TEXTO\n// =====================\nif (inq.length) {\n  item.BLOQUE_ARRENDATARIA_REUNIDOS_RESCISION =\n    \"\\n\\nY, de otra parte, \" + listaNombres +\n    \", mayores de edad, con domicilio en \" + vivienda_ref +\n    \", y provistos de DNI/NIF \" + listaDNIs + \", respectivamente.\\n\" +\n    \"A efectos de comunicaciones, además de la vivienda, señalan como correos electrónicos \" +\n    (emails || \"—\") + \" y números de teléfono \" + (tels || \"—\") + \".\";\n} else {\n  item.BLOQUE_ARRENDATARIA_REUNIDOS_RESCISION = \"\";\n}\n\nif (esEmpresa) {\n  var emp2 = empresaNombre || \"TU VIVIENDA ARRENDAMIENTOS URBANOS, S.L.\";\n  var cif2 = empresaCif || \"B-38343931\";\n  var dom2 = def(item.arrendador_domicilio);\n\n  item.BLOQUE_INTERVIENEN_RESCISION =\n    \"La primera, \" + def(item.arrendador_tipo_texto) + \" \" + def(item.arrendador_nombre) +\n    \", en nombre y representación de la entidad mercantil \\\"\" + emp2 + \"\\\"\" +\n    \", de nacionalidad española y duración indefinida, domiciliada en \" + dom2 +\n    \", y provista de C.I.F. \" + cif2 + \".\\n\\n\" +\n    \"Y la otra parte en su propio nombre y derecho.\";\n} else {\n  item.BLOQUE_INTERVIENEN_RESCISION =\n    \"Ambas partes intervienen en su propio nombre y derecho, reconociéndose capacidad legal suficiente para obligarse.\";\n}\n\n// =====================\n// FIANZA / CONSUMOS / DESCUENTO / TOTAL\n// =====================\nvar fianzaNum = toNum(pick(item, idxItem, [\"importe_fianza\", \"Importe de la Fianza\", \"Importe de la Fianza \"]));\n\nvar luzNum = toNum(item.consumo_luz);\nvar aguaNum = toNum(item.consumo_agua);\nvar gasNum = toNum(item.consumo_gas);\n\nvar hayConsumos = String(def(item.hay_consumos_pendientes)).toUpperCase();\nif (hayConsumos === \"NO\") { luzNum = 0; aguaNum = 0; gasNum = 0; }\n\nvar descNum = toNum(item.importe_descuento_adicional);\nvar hayDesc = String(def(item.hay_descuento_adicional)).toUpperCase();\nif (hayDesc === \"NO\") descNum = 0;\n\nitem.importe_fianza = money(fianzaNum);\nitem.consumo_luz = \"-\" + money(luzNum);\nitem.consumo_agua = \"-\" + money(aguaNum);\nitem.consumo_gas = \"-\" + money(gasNum);\nitem.importe_descuento_adicional = \"-\" + money(descNum);\n\nvar totalNum = Math.max(0, fianzaNum - luzNum - aguaNum - gasNum - descNum);\nitem.total_liquidacion = money(totalNum);\nitem.total_liquidacion_literal = literalSimpleEuros(totalNum);\n\n// =====================\n// BLOQUE_DEVOLUCION_FIANZA\n// =====================\nvar arrendadorCobro = esEmpresa\n  ? (empresaNombre || \"TU VIVIENDA ARRENDAMIENTOS URBANOS, S.L.\")\n  : (def(item.arrendador_tipo_texto) + \" \" + def(item.arrendador_nombre)).trim();\n\nvar arrendadorPago = esEmpresa\n  ? (def(item.arrendador_tipo_texto) + \" \" + def(item.arrendador_nombre) +\n     ', en nombre y representación de \"' + (empresaNombre || \"TU VIVIENDA ARRENDAMIENTOS URBANOS, S.L.\") + '\"')\n  : (def(item.arrendador_tipo_texto) + \" \" + def(item.arrendador_nombre)).trim();\n\nif (inq.length) {\n  item.BLOQUE_DEVOLUCION_FIANZA =\n    listaNombres + \", provistos de DNI/NIF \" + listaDNIs +\n    \", reciben de \" + arrendadorPago + \", \" +\n    item.total_liquidacion_literal + \" (\" + item.total_liquidacion + \") en concepto de devolución de la fianza, \" +\n    \"por el contrato de arrendamiento de la vivienda sita en \" + vivienda_ref + \".\\n\\n\" +\n    arrendadorCobro + \" recibe de \" + listaNombres +\n    \", las cantidades abajo reseñadas correspondientes a suministros/consumos de la vivienda sita en \" + vivienda_ref + \".\";\n} else {\n  item.BLOQUE_DEVOLUCION_FIANZA = \"\";\n}\n\n// =====================\n// BLOQUE_FIRMAS_INQUILINOS\n// =====================\nif (inq.length === 1) {\n\n  // usamos SIEMPRE el inquilino ya construido\n  var p = inq[0];\n\n  item.BLOQUE_FIRMAS_INQUILINOS =\n    \"D./Dª \" + def(p.nombre) + \"\\n\" +\n    \"DNI/NIF: \" + def(p.dni) + \"\\n\\n\" +\n    \"Firma: ___\";\n\n} else if (inq.length > 1) {\n\n  item.BLOQUE_FIRMAS_INQUILINOS = inq.map(function (p2) {\n    return \"D./Dª \" + p2.nombre + \"\\n\" +\n           \"DNI/NIF: \" + p2.dni + \"\\n\\n\" +\n           \"Firma: ___\";\n  }).join(\"\\n\\n\");\n\n} else {\n\n  item.BLOQUE_FIRMAS_INQUILINOS = \"\";\n\n}\n\n// =====================\n// NOMBRE ARCHIVO RESCISION (Drive)\n// RESCISION_<IDVIVIENDA><YYYY-MM-DD>_a<YYYY-MM-DD>\n// =====================\nfunction toYMD(s) {\n  s = String(s || \"\").trim();\n  if (!s) return \"\";\n  // dd/mm/yyyy\n  if (s.includes(\"/\")) {\n    var parts = s.split(\"/\");\n    var d = String(parts[0] || \"\").padStart(2, \"0\");\n    var m = String(parts[1] || \"\").padStart(2, \"0\");\n    var y = String(parts[2] || \"\");\n    return y + \"-\" + m + \"-\" + d;\n  }\n  // ISO / Date parseable\n  var dt = new Date(s);\n  if (isNaN(dt)) return \"\";\n  var yyyy = dt.getFullYear();\n  var mm = String(dt.getMonth() + 1).padStart(2, \"0\");\n  var dd = String(dt.getDate()).padStart(2, \"0\");\n  return yyyy + \"-\" + mm + \"-\" + dd;\n}\n\nvar idViv = String(item.id_vivienda || \"\").trim() || String(item.codigo_vivienda || \"\").replace(/\\//g, \"_\").trim();\nvar ini = toYMD(item.fecha_inicio_contrato);       // contrato\nvar fin = toYMD(item.fecha_rescision_contrato);    // form\n\n// fallback por si algo viene vacío\nif (!ini) ini = \"SIN_INICIO\";\nif (!fin) fin = \"SIN_FIN\";\n\nitem.rescision_filename = \"RESCISION_\" + idViv + \"_\" + ini + \"_a_\" + fin;\n\n// =====================\n// NOMBRE DEL CONTRATO ACTIVO (tal como está en Contratos_Activos)\n// y NOMBRE PARA HISTÓRICO\n// =====================\n\n// Esto debe coincidir con el nombre real del archivo en Drive (en tu caso suele ser \"ATL/10\")\nconst cod = def(item.codigo_vivienda); // ATL/70\nconst id  = def(item.id_vivienda);     // ATL_70\n\n// Usamos el mismo formato que Drive (ATL_70)\nitem.contrato_activo_nombre = id || cod;\n\n// Nombre final cuando lo movamos a Contratos_Historico\nitem.contrato_historico_filename = \"CONTRATO_\" + idViv + \"_\" + ini + \"_a_\" + fin;\n\n// =====================\n// DEVUELVE ITEM\n// =====================\n\nreturn [{ json: item }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        464
+      ],
+      "id": "b33f1fb7-0c4e-4af3-8fd4-43fbdf0027bd",
+      "name": "CONSTRUIR_BLOQUES_RESCISION"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// n8n Code node (JavaScript)\n// Convierte body.namedValues del formulario a claves internas estables\n\nconst nv = $json.body?.namedValues || {};\n\nconst get = (key) => {\n  const v = nv[key];\n  if (Array.isArray(v)) return (v[0] ?? \"\").toString().trim();\n  return (v ?? \"\").toString().trim();\n};\n\nconst toNum = (s) => {\n  if (s === null || s === undefined) return 0;\n  const x = s.toString().trim().replace(/\\./g, \"\").replace(\",\", \".\");\n  const n = parseFloat(x);\n  return Number.isFinite(n) ? n : 0;\n};\n\nconst codigoVivienda =\n  get(\"Código de la vivienda\") ||\n  get(\"Código de la vivienda \") ||\n  \"\";\n\nconst fechaRescision =\n  get(\"Fecha efectiva de rescisión del contrato\") ||\n  get(\"Fecha efectiva de rescisión del contrato Código de la vivienda\") || // <- tu key rota en PROD\n  ($json.body?.values?.[2] ? String($json.body.values[2]).trim() : \"\") ||   // <- fallback por posición (28/02/2026)\n  \"\";\n\n// ✅ DESCUENTO (regla: solo si responde \"Sí\")\nconst hayDescuento = get(\"¿Existen otros importes a descontar de la fianza?\");\nconst descuentoActivo =\n  (hayDescuento || \"\").toLowerCase() === \"sí\" ||\n  (hayDescuento || \"\").toLowerCase() === \"si\";\n\nconst conceptoDescuento = get(\"Concepto del descuento adicional\");\nconst importeDescuento = toNum(get(\"Importe del descuento adicional (€)\"));\n\n// Mapeo final a claves internas\nconst out = {\n  codigo_vivienda: codigoVivienda,\n  id_vivienda: (codigoVivienda || \"\").replaceAll(\"/\", \"_\"),\n\n  fecha_rescision_contrato: fechaRescision,\n\n  tipo_liquidacion_fianza: get(\"Tipo de liquidación de la fianza\"),\n\n  hay_consumos_pendientes: get(\"¿Existen consumos pendientes de suministros?\"),\n  consumo_agua: toNum(get(\"Importe pendiente de AGUA (€)\")),\n  consumo_luz: toNum(get(\"Importe pendiente de LUZ (€)\")),\n  consumo_gas: toNum(get(\"Importe pendiente de GAS (€)\")),\n\n  hay_descuento_adicional: hayDescuento,\n  concepto_descuento_adicional: descuentoActivo ? conceptoDescuento : \"\",\n  importe_descuento_adicional: descuentoActivo ? importeDescuento : 0,\n\n  motivo_no_devolucion: get(\"Motivo de la no devolución de la fianza\"),\n  observaciones_adicionales: get(\"Observaciones adicionales (opcional)\"),\n  confirmo_rescision_definitiva: get(\"Confirmo que los datos son correctos y la rescisión es definitiva\"),\n};\n\nreturn { ...$json, ...out };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        208
+      ],
+      "id": "28ac4b28-0c07-4125-b6ac-69b5e40d59f9",
+      "name": "MAPEO_KEYS_RESCISION"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1312,
+        208
+      ],
+      "id": "1bfec250-ab66-4954-9acb-5d9cdae14562",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "numberInputs": 3,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1008,
+        448
+      ],
+      "id": "a30e2885-d0fd-4fa6-a8bf-2e3154140a79",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nif (!items.length) return [];\nitems.sort((a,b) => (b.json.row_number ?? 0) - (a.json.row_number ?? 0));\nreturn [items[0]];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        544
+      ],
+      "id": "e929b5ef-c0d3-461d-943f-d80856a212d4",
+      "name": "CODE"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "14aguHWWA_D7GPwKGZarmQLI4ANfC_ag_77h0UImsLmI",
+          "mode": "list",
+          "cachedResultName": "Base_Datos_Pisos",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14aguHWWA_D7GPwKGZarmQLI4ANfC_ag_77h0UImsLmI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1650122039,
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14aguHWWA_D7GPwKGZarmQLI4ANfC_ag_77h0UImsLmI/edit#gid=1650122039"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "codigo_vivienda",
+              "lookupValue": "={{ $json[' Código de Vivienda  '] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        672,
+        400
+      ],
+      "id": "00b1d7a8-b294-4360-a272-befdf1b13f28",
+      "name": "Get row(s) in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "S04TGa6UhrI0YGaS",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1664,
+        720
+      ],
+      "id": "18b2451d-74f4-41ab-8384-a62418c3319f",
+      "name": "Merge2"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "resource": "fileFolder",
+        "queryString": "={{$json.contrato_activo_nombre}}",
+        "filter": {},
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1360,
+        416
+      ],
+      "id": "c6598490-6b38-4d3e-a0a7-0d0f8cdf0ba8",
+      "name": "BUSCAR_CONTRATO_DRIVE",
+      "alwaysOutputData": false,
+      "credentials": {
+        "googleApi": {
+          "id": "j9ynLuc0F1sCaI05",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "move",
+        "fileId": {
+          "__rl": true,
+          "value": "={{$json.id}}",
+          "mode": "id"
+        },
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "=1V3yFDIOfagTP9-HFrlASggVDZE9bf78Z",
+          "mode": "id"
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1760,
+        480
+      ],
+      "id": "f7d95689-6c82-4517-bb14-a6fb3d64d925",
+      "name": "MOVE_CONTRATO_HISTORICO",
+      "credentials": {
+        "googleApi": {
+          "id": "j9ynLuc0F1sCaI05",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "18yHnf7TOzRA46ajFIv5FTzvwMuI77wWiwx0wRXyjpoI",
+          "mode": "list",
+          "cachedResultName": "BD_Respuestas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18yHnf7TOzRA46ajFIv5FTzvwMuI77wWiwx0wRXyjpoI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1566446668,
+          "mode": "list",
+          "cachedResultName": "VIVIENDAS_ACTIVAS",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18yHnf7TOzRA46ajFIv5FTzvwMuI77wWiwx0wRXyjpoI/edit#gid=1566446668"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id_vivienda": "={{ ($json.id_vivienda || $json.name || '').toString().replace('/', '_') }}",
+            "contrato_activo": "NO"
+          },
+          "matchingColumns": [
+            "id_vivienda"
+          ],
+          "schema": [
+            {
+              "id": "id_vivienda",
+              "displayName": "id_vivienda",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "contrato_activo",
+              "displayName": "contrato_activo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2160,
+        400
+      ],
+      "id": "b5d4dac1-1fb7-43d8-8ce5-eeaccf7002ad",
+      "name": "LIBERAR_VIVIENDA",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "S04TGa6UhrI0YGaS",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1984,
+        432
+      ],
+      "id": "9e8c15ff-4631-44ea-86cc-fa23f0353559",
+      "name": "MERGE_LIBERAR"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ====== TARGET: el nombre \"ATL_28\" viene de CONSTRUIR_BLOQUES_RESCISION, no del $json del Drive ======\nconst target =\n  String($items(\"CONSTRUIR_BLOQUES_RESCISION\")[0]?.json?.contrato_activo_nombre || \"\").trim(); // ej: ATL_28\n\nconst items = $input.all();\n\n// 1) Intento exacto: name === ATL_28\nlet exact = items.filter(i => String(i.json?.name || \"\").trim() === target);\n\n// 2) Por seguridad: descarta cosas tipo RESCISION_*\nexact = exact.filter(i => !String(i.json?.name || \"\").startsWith(\"RESCISION_\"));\n\nif (!exact.length) {\n  // si no encuentra nada, no revienta: devuelve vacío\n  return [];\n}\n\n// Si hubiera más de uno con el mismo nombre (Drive deja duplicados), nos quedamos con el primero\nreturn [exact[0]];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1568,
+        416
+      ],
+      "id": "c52594b7-b761-458e-ab94-3205ba0f3912",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Copy file (Plantilla rescisión)": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "LIMPIAR_DATOS_RESCISION",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LIMPIAR_DATOS_RESCISION": {
+      "main": [
+        [
+          {
+            "node": "MAPEO_KEYS_RESCISION",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "BUSCAR_CONTRATO_ACTIVO_RESCISION": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "EXISTE_CONTRATO_ACTIVO?": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "CODE",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CONSTRUIR_BLOQUES_RESCISION": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "BUSCAR_CONTRATO_DRIVE",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Copy file (Plantilla rescisión)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "MERGE_LIBERAR",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "MAPEO_KEYS_RESCISION": {
+      "main": [
+        [
+          {
+            "node": "BUSCAR_CONTRATO_ACTIVO_RESCISION",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "EXISTE_CONTRATO_ACTIVO?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "CONSTRUIR_BLOQUES_RESCISION",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CODE": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge2": {
+      "main": [
+        [
+          {
+            "node": "Google Docs - Find & Replace",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "BUSCAR_CONTRATO_DRIVE": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MOVE_CONTRATO_HISTORICO": {
+      "main": [
+        [
+          {
+            "node": "MERGE_LIBERAR",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MERGE_LIBERAR": {
+      "main": [
+        [
+          {
+            "node": "LIBERAR_VIVIENDA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "MOVE_CONTRATO_HISTORICO",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ccb4669f-2a2b-426c-a0cf-d9ea879bbea9",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6e0839deb73ee20b1ae3cd420f2749119bde8f3f04603f570d976d6ed2cfb318"
+  },
+  "id": "Frkaf0H33YaYnUGt",
+  "tags": []
+}
