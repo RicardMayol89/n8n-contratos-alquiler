@@ -28,7 +28,7 @@
         752,
         176
       ],
-      "id": "ff7a1c73-172e-4af8-ae6b-fb20b671448b",
+      "id": "",
       "name": "Calcular Prorrateo"
     },
     {
@@ -57,7 +57,7 @@
         256,
         704
       ],
-      "id": "61896add-2e48-4d21-a0d7-75d47efd8c58",
+      "id": "",
       "name": "Limpiar Datos"
     },
     {
@@ -389,25 +389,25 @@
         "assignments": {
           "assignments": [
             {
-              "id": "347239fe-677c-47f0-947e-31f95c038cac",
+              "id": "",
               "name": "CLAUSULA_REUNIDOS",
               "value": "TEXTO DE PRUEBA REUNIDOS",
               "type": "string"
             },
             {
-              "id": "fb27311d-48ec-439a-bfc3-031c2c865a00",
+              "id": "",
               "name": "CLAUSULA_AVALISTA",
               "value": "TEXTO DE PRUEBA AVALISTA",
               "type": "string"
             },
             {
-              "id": "2ef00e86-ee17-4d2a-a0cb-f49aef49e42e",
+              "id": "",
               "name": "FIRMA_ARRENDADOR",
               "value": "={{$json.propietario_nombre || $json.empresa_nombre || \"\"}}",
               "type": "string"
             },
             {
-              "id": "2d7e294c-cac6-40da-bc07-7d053e107593",
+              "id": "",
               "name": "fecha_firma_contrato",
               "value": "={{ new Date().toLocaleDateString(\"es-ES\") }}",
               "type": "string"
@@ -769,19 +769,19 @@
         "assignments": {
           "assignments": [
             {
-              "id": "97d2c863-86a0-42f0-90c3-0363c371aad6",
+              "id": "",
               "name": "ok",
               "value": false,
               "type": "boolean"
             },
             {
-              "id": "cd01525f-f412-4790-8f30-c6c45dd86be0",
+              "id": "",
               "name": "blocked",
               "value": true,
               "type": "boolean"
             },
             {
-              "id": "ada67706-2789-4449-a535-bd318a619f04",
+              "id": "",
               "name": "message",
               "value": "Ya existe un contrato activo para esta vivienda. Primero hay que rescindirlo.",
               "type": "string"
