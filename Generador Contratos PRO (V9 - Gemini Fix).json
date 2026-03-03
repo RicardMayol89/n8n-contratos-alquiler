@@ -445,7 +445,7 @@
         },
         "folderId": {
           "__rl": true,
-          "value": "=https://drive.google.com/drive/folders/1UEcEiD2K1tsPap4D4w-3eRESfx3ML-cI",
+          "value": "=https://drive.google.com/drive/folders/DRIVE_FOLDERS_ID_CONTRATOS_ACTIVOS",
           "mode": "url"
         },
         "options": {}
@@ -715,7 +715,7 @@
           "value": 1566446668,
           "mode": "list",
           "cachedResultName": "VIVIENDAS_ACTIVAS",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18yHnf7TOzRA46ajFIv5FTzvwMuI77wWiwx0wRXyjpoI/edit#gid=1566446668"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/SHEETS_ID_BD_RESPUESTAS"
         },
         "columns": {
           "mappingMode": "defineBelow",
